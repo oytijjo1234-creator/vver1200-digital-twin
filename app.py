@@ -2,6 +2,7 @@
 import os
 import sys
 import time
+import urllib.request
 from datetime import datetime, timezone
 import joblib
 import numpy as np
@@ -29,11 +30,20 @@ plt.rcParams["font.sans-serif"] = "DejaVu Sans"
 plt.rcParams["font.family"] = "sans-serif"
 plt.rcParams["mathtext.fontset"] = "dejavusans"
 
+import urllib.request
+
 MODEL_PATH = os.path.join(PROJECT_ROOT, "models", "best_vver1200_surrogate.joblib")
+MODEL_URL = "https://github.com/oytijjo1234-creator/vver1200-digital-twin/releases/download/v1.0/best_vver1200_surrogate.joblib"
 
 
 @st.cache_resource
 def load_vver_model():
+    os.makedirs(os.path.dirname(MODEL_PATH), exist_ok=True)
+    if not os.path.exists(MODEL_PATH):
+        tmp_path = MODEL_PATH + ".tmp"
+        with st.spinner("Downloading VVER-1200 surrogate model (first boot only)..."):
+            urllib.request.urlretrieve(MODEL_URL, tmp_path)
+        os.replace(tmp_path, MODEL_PATH)
     return joblib.load(MODEL_PATH)
 
 
