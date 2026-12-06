@@ -1,6 +1,9 @@
 streamlit
 numpy
 pandas
+scipy
+plotly
+matplotlib
+xgboost
 scikit-learn
 joblib
-matplotlib
